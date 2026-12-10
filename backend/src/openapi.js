@@ -27,6 +27,12 @@ export default {
   },
   paths: {
     "/api/benchmarks": { get: { summary: "Benchmarks with source/year/units", responses: ok } },
+    "/api/stats": {
+      get: {
+        summary: "Anonymous community statistics (aggregates only, withheld below 5 contributors)",
+        responses: ok,
+      },
+    },
     "/api/calculate": {
       post: {
         summary: "Calculate footprint (stateless)",

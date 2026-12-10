@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <Nav items={["home", "dashboard"]} />
+        <Nav items={["home", "dashboard", "stats", "subsidies", "challenges"]} />
         {children}
       </body>
     </html>

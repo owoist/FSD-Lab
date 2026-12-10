@@ -414,6 +414,18 @@ export default function Landing() {
             <span className="font-semibold">Ecometrics</span>
           </Link>
 
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+            <Link href="/stats" className="hover:text-foreground">
+              Statistics
+            </Link>
+            <Link href="/subsidies" className="hover:text-foreground">
+              Subsidies
+            </Link>
+            <Link href="/challenges" className="hover:text-foreground">
+              Challenges
+            </Link>
+          </div>
+
           <p className="max-w-md text-xs leading-5 text-muted-foreground">
             Emissions are estimates based on the available activity data and emission factors.
             Actual impacts vary by location, methodology and individual circumstances.

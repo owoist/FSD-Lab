@@ -5,16 +5,11 @@ import express from "express";
 import mongoose from "mongoose";
 
 import { calculate, benchmarks } from "./calc.js";
+import { Footprint } from "./footprint.js";
 import spec from "./openapi.js";
+import { communityStats } from "./stats.js";
 
 const { PORT = 4000, MONGODB_URI, FRONTEND_URL = "http://localhost:3000" } = process.env;
-const Footprint = mongoose.model(
-  "Footprint",
-  new mongoose.Schema(
-    { userId: { type: String, index: true }, month: String, inputs: Object, result: Object },
-    { timestamps: true },
-  ).index({ userId: 1, month: 1 }, { unique: true }),
-);
 
 // Validates the Better Auth session by asking the Next.js app who the cookie belongs to.
 const requireUser = async (req, res, next) => {
@@ -37,6 +32,7 @@ app.use("/docs", apiReference({ content: spec }));
 app.get("/openapi.json", (_, res) => res.json(spec));
 
 app.get("/api/benchmarks", (_, res) => res.json(benchmarks));
+app.get("/api/stats", (_, res, next) => communityStats(Footprint).then((d) => res.json(d), next));
 app.post("/api/calculate", validate(calcInputSchema), (req, res) => res.json(calculate(req.body)));
 
 app.get("/api/footprints", requireUser, async (req, res) =>

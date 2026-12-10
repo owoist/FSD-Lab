@@ -2,7 +2,10 @@
 
 import {
   ArrowRight,
+  BadgeIndianRupee,
+  BarChart3,
   ChevronDown,
+  Flag,
   History,
   House,
   Leaf,
@@ -52,6 +55,21 @@ const NAV_ENTRIES = {
     href: "/#how-it-works",
     icon: Workflow,
   },
+  stats: {
+    label: "Stats",
+    href: "/stats",
+    icon: BarChart3,
+  },
+  subsidies: {
+    label: "Subsidies",
+    href: "/subsidies",
+    icon: BadgeIndianRupee,
+  },
+  challenges: {
+    label: "Challenges",
+    href: "/challenges",
+    icon: Flag,
+  },
   methodology: {
     label: "Methodology",
     href: "/#methodology",
@@ -99,7 +117,7 @@ export default function Nav({ items = ["calculator", "history"], showAuth = true
           <span className="text-lg font-semibold tracking-tight">Ecometrics</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {visibleItems.map((item) => (
             <Link
               key={item.key}
@@ -187,7 +205,7 @@ export default function Nav({ items = ["calculator", "history"], showAuth = true
 
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-border md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-border lg:hidden"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileOpen}
@@ -198,7 +216,7 @@ export default function Nav({ items = ["calculator", "history"], showAuth = true
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-border/60 bg-background/95 px-5 py-3 md:hidden">
+        <div className="border-t border-border/60 bg-background/95 px-5 py-3 lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {visibleItems.map((item) => {
               const Icon = item.icon;
