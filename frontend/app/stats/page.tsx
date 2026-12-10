@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import Bars from "@/components/bars";
+import { CreditedImage, YouTube } from "@/components/media";
 import PageIntro, { Card } from "@/components/page-intro";
 import { buttonVariants } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { IMAGES, VIDEOS } from "@/lib/media";
 
 type Stats = {
   users: number;
@@ -258,6 +260,28 @@ export default function StatsPage() {
                 <p className="mt-3 text-xs text-muted-foreground">{f.source}</p>
               </Card>
             ))}
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Card>
+              <h3 className="font-semibold">The Keeling Curve</h3>
+              <p className="mb-4 mt-1 text-sm leading-6 text-muted-foreground">
+                CO₂ in the air has been measured continuously at Mauna Loa, Hawaii, since 1958. The
+                yearly wiggle is plants breathing with the seasons; the climb is us.
+              </p>
+              <CreditedImage
+                image={IMAGES.keelingCurve}
+                imgClassName="aspect-[3/2] bg-white object-contain"
+              />
+            </Card>
+            <Card>
+              <h3 className="font-semibold">Who is responsible, and who needs to act?</h3>
+              <p className="mb-4 mt-1 text-sm leading-6 text-muted-foreground">
+                The same Global Carbon Project and Our World in Data figures as above, looked at by
+                country, by person and over history.
+              </p>
+              <YouTube video={VIDEOS.whoIsResponsible} />
+            </Card>
           </div>
         </section>
 

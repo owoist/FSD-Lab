@@ -18,10 +18,12 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import Bars from "@/components/bars";
+import { CategoryDonut, TrendChart } from "@/components/charts";
 import Gate from "@/components/gate";
+import { YouTube } from "@/components/media";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { CATEGORY_VIDEOS } from "@/lib/media";
 
 type Recommendation = {
   action: string;
@@ -343,11 +345,14 @@ function History() {
 
                 {sortedRows.length > 1 ? (
                   <div className="mt-7">
-                    <Bars
-                      rows={[...sortedRows]
-                        .reverse()
-                        .map((row) => [row.month, row.result.totalKgCO2e])}
-                      max={Math.max(1, ...rows.map((row) => row.result.totalKgCO2e))}
+                    <TrendChart
+                      points={[...sortedRows].reverse().map((row) => ({
+                        label: new Date(`${row.month}-01T00:00:00`).toLocaleDateString("en-IN", {
+                          month: "short",
+                          year: "2-digit",
+                        }),
+                        value: row.result.totalKgCO2e,
+                      }))}
                     />
                   </div>
                 ) : (
@@ -377,33 +382,8 @@ function History() {
                 </div>
 
                 {categoryRows.length ? (
-                  <div className="mt-6 space-y-5">
-                    {categoryRows.map(([category, value]) => {
-                      const total = latest!.result.totalKgCO2e;
-                      const percentage = total > 0 ? Math.max(0, (value / total) * 100) : 0;
-
-                      return (
-                        <div key={category}>
-                          <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-                            <span className="capitalize">{category}</span>
-                            <span className="tabular-nums text-muted-foreground">
-                              {formatKg(value)}
-                            </span>
-                          </div>
-                          <div className="h-2 overflow-hidden rounded-full bg-muted">
-                            <div
-                              className="h-full rounded-full bg-emerald-500"
-                              style={{
-                                width: `${Math.min(100, percentage)}%`,
-                              }}
-                            />
-                          </div>
-                          <p className="mt-1.5 text-right text-xs text-muted-foreground">
-                            {numberFormat.format(percentage)}%
-                          </p>
-                        </div>
-                      );
-                    })}
+                  <div className="mt-6">
+                    <CategoryDonut breakdown={latest!.result.breakdown ?? {}} />
                   </div>
                 ) : (
                   <div className="mt-6 rounded-xl border border-dashed border-border p-5 text-sm text-muted-foreground">
@@ -415,39 +395,50 @@ function History() {
             </section>
 
             {firstRecommendation && (
-              <section className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6 sm:p-8">
-                <div className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-emerald-500/6 blur-2xl" />
+              <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+                <section className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6 sm:p-8">
+                  <div className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-emerald-500/6 blur-2xl" />
 
-                <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="max-w-2xl">
-                    <div className="flex items-center gap-2 text-sm font-medium text-emerald-500">
-                      <Target className="size-4" />
-                      YOUR NEXT OPPORTUNITY
+                  <div className="relative flex h-full flex-col justify-center gap-5">
+                    <div className="max-w-2xl">
+                      <div className="flex items-center gap-2 text-sm font-medium text-emerald-500">
+                        <Target className="size-4" />
+                        YOUR NEXT OPPORTUNITY
+                      </div>
+
+                      <h2 className="mt-3 text-xl font-semibold">One practical step at a time</h2>
+
+                      <p className="mt-2 leading-6 text-muted-foreground">
+                        {firstRecommendation.action}
+                      </p>
+
+                      {firstRecommendation.savingKgPerMonth != null && (
+                        <p className="mt-3 text-sm font-medium text-emerald-500">
+                          Estimated potential reduction:{" "}
+                          {formatKg(firstRecommendation.savingKgPerMonth)}/month
+                        </p>
+                      )}
                     </div>
 
-                    <h2 className="mt-3 text-xl font-semibold">One practical step at a time</h2>
-
-                    <p className="mt-2 leading-6 text-muted-foreground">
-                      {firstRecommendation.action}
-                    </p>
-
-                    {firstRecommendation.savingKgPerMonth != null && (
-                      <p className="mt-3 text-sm font-medium text-emerald-500">
-                        Estimated potential reduction:{" "}
-                        {formatKg(firstRecommendation.savingKgPerMonth)}/month
-                      </p>
-                    )}
+                    <Link
+                      href="/dashboard/calculator"
+                      className={buttonVariants({ variant: "outline" })}
+                    >
+                      Review your footprint
+                      <ArrowRight className="ml-2 size-4" />
+                    </Link>
                   </div>
-
-                  <Link
-                    href="/dashboard/calculator"
-                    className={buttonVariants({ variant: "outline" })}
-                  >
-                    Review your footprint
-                    <ArrowRight className="ml-2 size-4" />
-                  </Link>
-                </div>
-              </section>
+                </section>
+                {categoryRows[0] && CATEGORY_VIDEOS[categoryRows[0][0]] && (
+                  <section className="rounded-2xl border border-border/70 bg-card p-5">
+                    <p className="mb-3 text-sm font-medium">
+                      Watch: your biggest source is{" "}
+                      <span className="text-emerald-500">{categoryRows[0][0]}</span>
+                    </p>
+                    <YouTube video={CATEGORY_VIDEOS[categoryRows[0][0]]} />
+                  </section>
+                )}
+              </div>
             )}
 
             <section className="overflow-hidden rounded-2xl border border-border/70 bg-card">

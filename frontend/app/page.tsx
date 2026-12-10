@@ -20,7 +20,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { YouTube } from "@/components/media";
 import { buttonVariants } from "@/components/ui/button";
+import { VIDEOS } from "@/lib/media";
 
 const FEATURES = [
   {
@@ -379,6 +381,29 @@ export default function Landing() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-28">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-emerald-500">
+              The big picture
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Is it too late? Not if we keep the numbers moving.
+            </h2>
+            <p className="mt-5 leading-7 text-muted-foreground">
+              Ten minutes on where emissions come from, how far we&apos;ve come and what still has
+              to change, made with the team at Our World in Data. Then see how your own month
+              compares on the{" "}
+              <Link href="/stats" className="text-emerald-500 underline-offset-4 hover:underline">
+                community statistics
+              </Link>{" "}
+              page.
+            </p>
+          </div>
+          <YouTube video={VIDEOS.tooLate} />
         </div>
       </section>
 

@@ -247,6 +247,7 @@ Root `package.json`:
 │   ├── components
 │   │   ├── bars.tsx                 # Reusable horizontal bar chart
 │   │   ├── gate.tsx                 # Redirects to /login when logged out; wraps protected pages
+│   │   ├── media.tsx                # Credited image + click-to-load YouTube embed
 │   │   ├── nav.tsx                  # Top navigation and sign-out
 │   │   ├── page-intro.tsx           # Shared heading and card for public pages
 │   │   └── ui
@@ -254,6 +255,7 @@ Root `package.json`:
 │   ├── components.json              # shadcn/ui config
 │   ├── lib
 │   │   ├── api.ts                   # fetch wrapper for the backend (sends cookies)
+│   │   ├── media.ts                 # External images (with licences) and videos used on pages
 │   │   ├── auth-client.ts           # Better Auth React client
 │   │   └── utils.ts                 # shadcn `cn()` helper
 │   ├── next.config.ts               # Next.js config

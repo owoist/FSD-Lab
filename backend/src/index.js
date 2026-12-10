@@ -60,7 +60,15 @@ app.delete("/api/footprints/:id", requireUser, async (req, res) => {
 
 app.use((err, _req, res, _next) => res.status(500).json({ error: err.message }));
 
-await mongoose.connect(MONGODB_URI);
+await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 }).catch((e) => {
+  console.error(
+    `\nCould not connect to MongoDB at ${MONGODB_URI}\n  ${e.message}\n\n` +
+      "Is MongoDB running? For a local Docker setup:\n" +
+      "  docker start ecometrics-mongo\n" +
+      "  (first time: see docs/SAMPLE_DATA.md, step 2)\n",
+  );
+  process.exit(1);
+});
 app.listen(PORT, () =>
   console.log(`API http://localhost:${PORT}  Docs http://localhost:${PORT}/docs`),
 );

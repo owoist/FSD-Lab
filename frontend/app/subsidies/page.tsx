@@ -12,8 +12,10 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { CreditedImage, YouTube } from "@/components/media";
 import PageIntro, { Card } from "@/components/page-intro";
 import { inp } from "@/lib/api";
+import { IMAGES, VIDEOS, type Img } from "@/lib/media";
 
 const REVIEWED = "December 2026";
 
@@ -28,6 +30,7 @@ const PROGRAMS: {
   benefit: string;
   climate: string;
   url: string;
+  image?: Img;
 }[] = [
   {
     name: "PM Surya Ghar: Muft Bijli Yojana",
@@ -39,6 +42,7 @@ const PROGRAMS: {
       "Central subsidy of ₹30,000/kW for the first 2 kW and ₹18,000 for the 3rd kW, capped at ₹78,000. Some states add their own top-up.",
     climate: "Each 1 kW of rooftop solar can avoid roughly 1 tonne of CO₂ a year on India's grid.",
     url: "https://pmsuryaghar.gov.in",
+    image: IMAGES.rooftopSolar,
   },
   {
     name: "PM E-DRIVE",
@@ -51,6 +55,7 @@ const PROGRAMS: {
     climate:
       "An e-scooter on India's grid emits roughly half the CO₂ per km of a petrol scooter, and less as the grid gets cleaner.",
     url: "https://pmedrive.heavyindustries.gov.in",
+    image: IMAGES.eScooter,
   },
   {
     name: "State EV policies",
@@ -72,6 +77,7 @@ const PROGRAMS: {
     benefit: "LED bulbs, tube lights and energy-efficient fans at reduced prices.",
     climate: "Swapping a 60 W bulb for a 9 W LED saves about 50 kg CO₂ a year at 4 hours a day.",
     url: "https://ujala.gov.in",
+    image: IMAGES.ledBulb,
   },
   {
     name: "BEE Star Labels",
@@ -94,6 +100,7 @@ const PROGRAMS: {
       "Central support for standalone solar pumps and for solarising grid-connected pumps, with additional state support.",
     climate: "Replaces diesel pumps and grid power for irrigation.",
     url: "https://pmkusum.mnre.gov.in",
+    image: IMAGES.solarPump,
   },
   {
     name: "Pradhan Mantri Ujjwala Yojana",
@@ -245,6 +252,18 @@ export default function SubsidiesPage() {
           </Card>
         </section>
 
+        <section className="grid items-center gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <YouTube video={VIDEOS.solarPanels} />
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">New to rooftop solar?</h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              This short TED-Ed lesson explains how a solar cell turns sunlight into electricity,
+              and why panels still need the grid or a battery at night. With net metering, the
+              daytime surplus from your roof is credited against what you draw after dark.
+            </p>
+          </div>
+        </section>
+
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold tracking-tight">Programmes</h2>
@@ -272,6 +291,13 @@ export default function SubsidiesPage() {
               const Icon = p.icon;
               return (
                 <Card key={p.name} className="flex flex-col">
+                  {p.image && (
+                    <CreditedImage
+                      image={p.image}
+                      className="mb-4"
+                      imgClassName="aspect-[16/9] object-bottom"
+                    />
+                  )}
                   <div className="flex items-start gap-3">
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
                       <Icon className="size-5" />

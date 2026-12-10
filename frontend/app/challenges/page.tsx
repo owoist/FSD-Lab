@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { CreditedImage, YouTube } from "@/components/media";
 import PageIntro, { Card } from "@/components/page-intro";
 import { Button } from "@/components/ui/button";
+import { IMAGES, VIDEOS } from "@/lib/media";
 
 const DAYS = 30;
 const STORAGE_KEY = "ecometrics-challenges";
@@ -146,6 +148,12 @@ export default function ChallengesPage() {
           up. Progress is saved in this browser only; no account needed.
         </PageIntro>
 
+        <section className="grid gap-4 sm:grid-cols-3" aria-label="Examples of everyday changes">
+          <CreditedImage image={IMAGES.thali} imgClassName="aspect-[4/3]" />
+          <CreditedImage image={IMAGES.metro} imgClassName="aspect-[4/3]" />
+          <CreditedImage image={IMAGES.compost} imgClassName="aspect-[4/3]" />
+        </section>
+
         <section className="grid gap-4 sm:grid-cols-3">
           <Summary label="Active challenges" value={`${active.length}`} />
           <Summary label="Saved so far" value={`~${savedSoFar.toFixed(1)} kg CO₂e`} />
@@ -237,6 +245,21 @@ export default function ChallengesPage() {
               </Card>
             );
           })}
+        </section>
+
+        <section className="grid items-center gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <YouTube video={VIDEOS.beef} />
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">
+              Why the meat-free challenge saves the most
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              Food is the biggest slice of a typical Ecometrics footprint. Most of a food&apos;s
+              emissions come from how it is farmed, not how far it travels, and ruminant meat like
+              beef and mutton sits far above everything else. This Vox explainer walks through the
+              Our World in Data figures behind that.
+            </p>
+          </div>
         </section>
 
         <p className="text-xs leading-5 text-muted-foreground">
