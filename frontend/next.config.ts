@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/footprints/:path*",
-        destination: "http://127.0.0.1:4000/api/footprints/:path*",
+        source: "/api/:path((?!auth/).*)",
+        destination: "http://127.0.0.1:4000/api/:path*",
       },
     ];
   },
