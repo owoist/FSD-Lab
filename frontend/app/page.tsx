@@ -20,7 +20,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { YouTube } from "@/components/media";
 import { buttonVariants } from "@/components/ui/button";
+import { VIDEOS } from "@/lib/media";
 
 const FEATURES = [
   {
@@ -383,6 +385,29 @@ export default function Landing() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-28">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-emerald-500">
+              The big picture
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Is it too late? Not if we keep the numbers moving.
+            </h2>
+            <p className="mt-5 leading-7 text-muted-foreground">
+              Ten minutes on where emissions come from, how far we&apos;ve come and what still has
+              to change, made with the team at Our World in Data. Then see how your own month
+              compares on the{" "}
+              <Link href="/stats" className="text-emerald-500 underline-offset-4 hover:underline">
+                community statistics
+              </Link>{" "}
+              page.
+            </p>
+          </div>
+          <YouTube video={VIDEOS.tooLate} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-28">
         <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-emerald-500/6 px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.10),transparent_65%)]" />
           <div className="relative mx-auto max-w-2xl">
@@ -413,6 +438,18 @@ export default function Landing() {
             </span>
             <span className="font-semibold">Ecometrics</span>
           </Link>
+
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+            <Link href="/stats" className="hover:text-foreground">
+              Statistics
+            </Link>
+            <Link href="/subsidies" className="hover:text-foreground">
+              Subsidies
+            </Link>
+            <Link href="/challenges" className="hover:text-foreground">
+              Challenges
+            </Link>
+          </div>
 
           <p className="max-w-md text-xs leading-5 text-muted-foreground">
             Emissions are estimates based on the available activity data and emission factors.

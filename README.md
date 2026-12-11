@@ -34,6 +34,9 @@ Many people don't know how everyday choices (electricity, transport, food, waste
 | **Fair comparisons** | Per-capita benchmarks (India, World, USA) with source, year and units |
 | **Emissions inequality** | Illustrative high-emission scenarios and investment-associated emissions, kept separate from personal lifestyle footprints |
 | **Reduction planner** | Top actions ranked by estimated kg CO₂e saved per month |
+| **Public statistics** | `/stats`: anonymous community averages, category mix, diet split, distribution and trend, beside global facts. Community figures are withheld until 5+ people contribute |
+| **Subsidies** | `/subsidies`: Indian schemes for rooftop solar, EVs, efficiency and clean cooking, with a PM Surya Ghar rooftop-solar subsidy, payback and CO₂ estimator |
+| **Challenges** | `/challenges`: 30-day habit challenges with daily check-ins and estimated savings, saved in the browser (no login) |
 | **Accounts** | Email/password login (Better Auth); saved footprints are private to each user |
 | **API docs** | Interactive OpenAPI docs via Scalar |
 
@@ -94,6 +97,7 @@ Base URL: `http://localhost:4000` · Interactive docs: **`http://localhost:4000/
 | Method | Endpoint | Auth | Description |
 | - | - | - | - |
 | GET | `/api/benchmarks` | No | Benchmarks with source, year and units |
+| GET | `/api/stats` | No | Anonymous community aggregates (cached 5 min; withheld below 5 contributors) |
 | POST | `/api/calculate` | No | Calculate a footprint and recommendations |
 | GET | `/api/footprints` | Yes | List the user's saved months |
 | POST | `/api/footprints` | Yes | Calculate and save/overwrite a month |
@@ -151,7 +155,11 @@ NEXT_PUBLIC_API_URL=http://localhost:4000
 cd frontend && npx @better-auth/cli migrate
 ```
 
-### 4. Run everything
+### 4. (Optional) Load sample data
+
+To give the public Statistics page realistic community figures, run `npm run seed`. See **[docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md)** for details, including running MongoDB in Docker.
+
+### 5. Run everything
 
 ```bash
 npm run dev
@@ -190,6 +198,8 @@ Root `package.json`:
 | `npm run dev:backend` | Start only the backend |
 | `npm run dev:frontend` | Start only the frontend |
 | `npm run install:all` | Install root + backend + frontend deps |
+| `npm run seed` | Load the sample footprints (see [docs/SAMPLE_DATA.md](docs/SAMPLE_DATA.md)) |
+| `npm run seed:clear` | Remove sample footprints, leaving real users' data |
 | `npm run build` | Build the frontend for production |
 | `npm start` | Run built frontend + backend together |
 | `npm run fix` | Runs both `oxfmt` and `oxlint` to fix any lint/formatting issues |
@@ -202,11 +212,17 @@ Root `package.json`:
 .
 ├── backend                          # Express API server
 │   ├── package.json                 # Backend deps and scripts
+│   ├── sample-data
+│   │   └── footprints.json          # Fictional community footprints for the stats page
+│   ├── scripts
+│   │   └── seed.js                  # Loads / clears sample data (npm run seed)
 │   ├── package-lock.json
 │   └── src
+│       ├── footprint.js             # Mongoose Footprint model
 │       ├── calc.js                  # Emission factors, calculate(), recommendations, benchmarks
 │       ├── index.js                 # Express app, MongoDB model, auth middleware, routes, Scalar docs
-│       └── openapi.js               # OpenAPI 3 spec rendered at /docs
+│       ├── openapi.js               # OpenAPI 3 spec rendered at /docs
+│       ├── stats.js                 # Anonymous community aggregates for /api/stats
 │       └── validation.js            # Zod input schemas and Express validation middleware
 ├── frontend                         # Next.js app (App Router)
 │   ├── app
@@ -218,6 +234,9 @@ Root `package.json`:
 │   │   │   ├── calculator
 │   │   │   │   └── page.tsx         # Calculator: inputs, results, benchmarks, save month
 │   │   │   └── page.tsx             # Saved history, trend bars, CSV export
+│   │   ├── challenges/page.tsx      # Public 30-day challenges (localStorage)
+│   │   ├── stats/page.tsx           # Public statistics page
+│   │   ├── subsidies/page.tsx       # Subsidy schemes + rooftop solar estimator
 │   │   ├── globals.css              # Tailwind + shadcn theme tokens
 │   │   ├── icon.svg                 # Favicon
 │   │   ├── layout.tsx               # Root layout (dark mode by default)
@@ -228,12 +247,15 @@ Root `package.json`:
 │   ├── components
 │   │   ├── bars.tsx                 # Reusable horizontal bar chart
 │   │   ├── gate.tsx                 # Redirects to /login when logged out; wraps protected pages
+│   │   ├── media.tsx                # Credited image + click-to-load YouTube embed
 │   │   ├── nav.tsx                  # Top navigation and sign-out
+│   │   ├── page-intro.tsx           # Shared heading and card for public pages
 │   │   └── ui
 │   │       └── button.tsx           # shadcn/ui button
 │   ├── components.json              # shadcn/ui config
 │   ├── lib
 │   │   ├── api.ts                   # fetch wrapper for the backend (sends cookies)
+│   │   ├── media.ts                 # External images (with licences) and videos used on pages
 │   │   ├── auth-client.ts           # Better Auth React client
 │   │   └── utils.ts                 # shadcn `cn()` helper
 │   ├── next.config.ts               # Next.js config
@@ -241,6 +263,8 @@ Root `package.json`:
 │   ├── package-lock.json
 │   ├── sqlite.db                    # Better Auth user/session database (local; keep out of git)
 │   └── tsconfig.json                # TypeScript config
+├── docs
+│   └── SAMPLE_DATA.md               # How to load the sample data
 ├── package.json                     # Root orchestrator (runs both apps)
 ├── package-lock.json
 └── README.md                        # You are here

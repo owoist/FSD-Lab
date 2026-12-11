@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch --env-file=.env src/index.js",
-    "start": "node --env-file=.env src/index.js"
+    "start": "node --env-file=.env src/index.js",
+    "seed": "node --env-file=.env scripts/seed.js",
+    "seed:clear": "node --env-file=.env scripts/seed.js --clear"
   },
   "dependencies": {
     "@scalar/express-api-reference": "latest",

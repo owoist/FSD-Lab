@@ -232,3 +232,17 @@
     @apply font-sans;
   }
 }
+/* Categorical chart colours (validated for CVD separation against the card surface
+   in both themes). Slot order is fixed: electricity, transport, food, household. */
+:root {
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+  --viz-4: #f2a600;
+}
+.dark {
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+}
