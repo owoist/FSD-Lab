@@ -1,9 +1,12 @@
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
-export async function api(path: string, body?: unknown, method = body ? "POST" : "GET") {
-  const r = await fetch(API + path, {
+export async function api(
+  path: string,
+  body?: unknown,
+  method = body ? "POST" : "GET",
+) {
+  const r = await fetch(path, {
     method,
-    credentials: "include",
+    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
   });
